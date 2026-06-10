@@ -30,16 +30,6 @@
             --blue: var(--color-text-link);
             --green: #27ae60;
             --red: #e74c3c;
-
-            /* Dataset colour palette */
-            --ds0: var(--color-text-link);
-            --ds1: #27ae60;
-            --ds2: #e67e22;
-            --ds3: #9b59b6;
-            --ds4: #e74c3c;
-            --ds5: #1abc9c;
-            --ds6: #f39c12;
-            --ds7: #2980b9;
         }
 
         body {
@@ -150,13 +140,6 @@
             border: 1px solid var(--border);
             font-size: 0.82rem;
             animation: fadeIn 0.2s ease;
-        }
-
-        .dataset-pill .ds-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            flex-shrink: 0;
         }
 
         .dataset-pill .ds-name {
@@ -440,19 +423,10 @@
             .catch(e => console.error("Failed to load questions from JSON:", e));
 
         // ── Palette ────────────────────────────────────────────────────────
-        const PALETTE = [
-            { solid: '#004984', fill: 'rgba(0,73,132,0.15)' },
-            { solid: '#27ae60', fill: 'rgba(39,174,96,0.15)' },
-            { solid: '#e67e22', fill: 'rgba(230,126,34,0.15)' },
-            { solid: '#9b59b6', fill: 'rgba(155,89,182,0.15)' },
-            { solid: '#e74c3c', fill: 'rgba(231,76,60,0.15)' },
-            { solid: '#1abc9c', fill: 'rgba(26,188,156,0.15)' },
-            { solid: '#f39c12', fill: 'rgba(243,156,18,0.15)' },
-            { solid: '#2980b9', fill: 'rgba(41,128,185,0.15)' },
-        ];
+        const CHART_COLOR = { solid: '#004984', fill: 'rgba(0,73,132,0.15)' };
 
         // ── State ──────────────────────────────────────────────────────────
-        let datasets = [];        // [{ id, name, color, rows: [{category, question, answer, weight}] }]
+        let datasets = [];        // [{ id, name, rows: [{category, question, answer, weight}] }]
         let radarChart = null;
         let nextId = 0;
 
@@ -603,15 +577,14 @@
             if (unknown.length > 0) {
                 const list = unknown.map(q => `  • ${q}`).join('\n');
                 const proceed = confirm(
-                    `"${filename}" contains ${unknown.length} question(s) not found in the current questionnaire (v0.6):\n\n${list}\n\nThis file may be from a different version. Add it anyway?`
+                    `"${filename}" contains ${unknown.length} question(s) not found in the current questionnaire (v1.0):\n\n${list}\n\nThis file may be from a different version. Add it anyway?`
                 );
                 if (!proceed) return;
             }
 
-            const color = PALETTE[nextId % PALETTE.length];
             const id = nextId++;
             const label = filename.replace(/\.csv$/i, '');
-            datasets.push({ id, name: label, color, rows });
+            datasets.push({ id, name: label, rows });
             renderAll();
         }
 
@@ -674,7 +647,7 @@
         function renderChart() {
             const cats = allCategories();
             const agg = aggregateScores();
-            const color = PALETTE[0];
+            const color = CHART_COLOR;
             const label = datasets.length === 1
                 ? datasets[0].name
                 : `${datasets.length} results combined`;
@@ -745,7 +718,7 @@
 
         // ── Custom Legend ─────────────────────────────────────────────────
         function renderLegend() {
-            const color = PALETTE[0];
+            const color = CHART_COLOR;
             const label = datasets.length === 1
                 ? datasets[0].name
                 : `${datasets.length} results combined`;
@@ -761,7 +734,7 @@
         function renderTable() {
             const cats = allCategories();
             const agg = aggregateScores();
-            const color = PALETTE[0];
+            const color = CHART_COLOR;
             const label = datasets.length === 1
                 ? datasets[0].name
                 : `${datasets.length} results combined`;

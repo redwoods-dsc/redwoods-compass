@@ -1,6 +1,6 @@
 # Redwoods Compass JSON Schema Documentation
 
-Version: 0.6
+Version: 1.0
 Master File: `redwoods_compass_questions_v1.0.json`
 
 ## Overview

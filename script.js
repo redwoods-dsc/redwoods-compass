@@ -344,10 +344,13 @@ function toggleSkipCat(cat) {
         });
     } else {
         skippedCats.add(cat);
-        // Remove answers or set them to 'Skipped' when skipping category
+        // Mark unanswered questions as 'Skipped' (so overall progress reflects the
+        // skip) without clobbering answers the user already gave in this category.
         const ids = questions.filter(q => q.category === cat).map(q => q.id);
         ids.forEach(id => {
-            answers[id] = 'Skipped';
+            if (!(id in answers)) {
+                answers[id] = 'Skipped';
+            }
         });
     }
     saveState();
