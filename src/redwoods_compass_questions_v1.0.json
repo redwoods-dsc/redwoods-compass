@@ -23,6 +23,20 @@
         "Description": "Decisions in this case refer to system-level changes, additions, or modifications (ie. not product-level features).",
         "Answer": "",
         "weight": 1
+      },
+      {
+        "Subcategory": "Permission to make decisions on behalf of the organization",
+        "Question": "Is the design system team a formally recognized group on the company org chart?",
+        "Description": "Some teams exist \"officially\" and \"unofficially\", both doing great work. This question seeks to establish if the organization formally recognizes the team.",
+        "Answer": "",
+        "weight": 1
+      },
+      {
+        "Subcategory": "Permission to make decisions on behalf of the organization",
+        "Question": "Does the design system team's authority extend to third-party or vendor-built products used within the organization?",
+        "Description": "Many organizations have internal influence over in-house products but no impact on vendor tools, embedded experiences, or white-label platforms, which can create visible inconsistency and experience gaps.",
+        "Answer": "",
+        "weight": 1
       }
     ]
   },

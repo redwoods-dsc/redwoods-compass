@@ -4,6 +4,14 @@ A plain log of changes made to any JSON file in the project.
 
 ---
 
+**Date:** 2026-06-10
+**File:** `src/redwoods_compass_questions_v1.0.json`
+**Change:** `Authority` → Added new questions:
+- Added new question under Subcategory "Permission to make decisions on behalf of the organization": "Is the design system team a formally recognized group on the company org chart?"
+- Added new question under Subcategory "Permission to make decisions on behalf of the organization": "Does the design system team's authority extend to third-party or vendor-built products used within the organization?"
+
+---
+
 **Date:** 2026-05-10
 **File:** `src/redwoods_compass_questions_v1.0.json`
 **Change:** `Infrastructure` → Detailed description of changes:
