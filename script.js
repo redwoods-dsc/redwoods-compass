@@ -503,20 +503,20 @@ function render() {
             });
         }
 
-        const catNumber = String(catIndex + 1).padStart(2, '0');
         html += `
             <div class="cat-container mb-7" data-cat="${escapeHtml(cat)}">
                 <div class="px-5 sm:px-6 py-5 flex flex-col cursor-pointer cat-header-toggle select-none">
-                    <div class="flex items-center gap-4">
-                        <div class="flex items-baseline gap-3 min-w-0">
-                            <span class="eyebrow ${isSkippedCat ? 'opacity-40' : ''}">${catNumber}</span>
-                            <h2 class="text-h2 font-heading leading-heading transition-colors truncate ${isSkippedCat ? 'line-through text-muted' : 'text-primary'}">
+                    <div class="flex items-start sm:items-center justify-between gap-4">
+                        <div class="min-w-0 flex-1">
+                            <h2 class="text-h2 font-heading leading-heading transition-colors ${isSkippedCat ? 'line-through text-muted' : 'text-primary'}">
                                 ${escapeHtml(cat)}
                             </h2>
+                            <button class="skip-cat-btn link-subtle z-10 mt-2 sm:hidden" data-cat="${escapeHtml(cat)}">
+                                ${isSkippedCat ? 'Unskip' : 'Skip'}
+                            </button>
                         </div>
-                        <div class="flex-1"></div>
                         <div class="flex items-center gap-6 shrink-0">
-                            <button class="skip-cat-btn link-subtle z-10" data-cat="${escapeHtml(cat)}">
+                            <button class="skip-cat-btn link-subtle z-10 hidden sm:inline-flex" data-cat="${escapeHtml(cat)}">
                                 ${isSkippedCat ? 'Unskip' : 'Skip'} Category
                             </button>
                             <span class="toggle-cat-btn flex items-center justify-center w-7 h-7 rounded-full border border-divider-soft text-muted transform transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}">
