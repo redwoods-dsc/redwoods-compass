@@ -668,6 +668,13 @@
 
         // ── Process one CSV file ──────────────────────────────────────────
         function processCSV(filename, text) {
+            // Duplicate guard: same filename + identical content is already loaded
+            const label = filename.replace(/\.csv$/i, '');
+            if (datasets.some(d => d.name === label && d.rawText === text)) {
+                alert(`"${filename}" is already added — skipping the duplicate.`);
+                return;
+            }
+
             const rows = parseCSV(text);
             if (!rows) {
                 alert(`"${filename}" doesn't look like a valid Compass CSV.\nExpected columns: Category, Answer.`);
@@ -685,8 +692,7 @@
             }
 
             const id = nextId++;
-            const label = filename.replace(/\.csv$/i, '');
-            datasets.push({ id, name: label, rows });
+            datasets.push({ id, name: label, rows, rawText: text });
             renderAll();
         }
 
