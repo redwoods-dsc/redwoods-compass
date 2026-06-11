@@ -8,7 +8,10 @@
       "Bash(source ~/.zshrc)",
       "Bash(mkdir -p \"/Users/Nubeh/Library/CloudStorage/GoogleDrive-robin.dicapua@gmail.com/My Drive/Projects Google Drive/Redwoods/Project Redwoods Compass/Redwoods Compass /.claude/skills/sync-questionnaire\")",
       "Bash(mv \"/Users/Nubeh/Library/CloudStorage/GoogleDrive-robin.dicapua@gmail.com/My Drive/Projects Google Drive/Redwoods/Project Redwoods Compass/Redwoods Compass /.claude/commands/sync-questionnaire.md\" \"/Users/Nubeh/Library/CloudStorage/GoogleDrive-robin.dicapua@gmail.com/My Drive/Projects Google Drive/Redwoods/Project Redwoods Compass/Redwoods Compass /.claude/skills/sync-questionnaire/SKILL.md\")",
-      "Bash(rmdir \"/Users/Nubeh/Library/CloudStorage/GoogleDrive-robin.dicapua@gmail.com/My Drive/Projects Google Drive/Redwoods/Project Redwoods Compass/Redwoods Compass /.claude/commands\")"
+      "Bash(rmdir \"/Users/Nubeh/Library/CloudStorage/GoogleDrive-robin.dicapua@gmail.com/My Drive/Projects Google Drive/Redwoods/Project Redwoods Compass/Redwoods Compass /.claude/commands\")",
+      "Bash(cp \"/Users/Nubeh/Library/CloudStorage/GoogleDrive-robin.dicapua@gmail.com/My Drive/Projects Google Drive/Redwoods/Project Redwoods Compass/Redwoods Compass /resources/logo.svg\" /tmp/logo.svg)",
+      "Bash(sed -i '' \"s|http://localhost:64327/resources/logo.svg|logo.svg|\" /tmp/sample_logo.html)",
+      "Bash(\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --disable-gpu --allow-file-access-from-files --virtual-time-budget=5000 --dump-dom \"file:///tmp/sample_logo.html\")"
     ]
   }
 }

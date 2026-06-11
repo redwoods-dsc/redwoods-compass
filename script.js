@@ -50,7 +50,7 @@ async function init() {
         render(); // render initial categories
     } catch (e) {
         console.error('Failed to load questions JSON:', e);
-        categoriesContainer.innerHTML = `<div class="text-[#f28b82] p-4 border border-[#f28b82] rounded bg-[#f28b82]/10 mb-4"> Failed to load questions. Make sure you are running a local server to avoid CORS issues. Ensure that the questions file is located at '${QUESTIONS_FILE_URL}'.<br><br>Error: ${e.message}</div>`;
+        categoriesContainer.innerHTML = `<div class="text-[#875231] p-5 border border-[#875231]/40 rounded-2xl bg-[#875231]/10 mb-4 text-body leading-body"> Failed to load questions. Make sure you are running a local server to avoid CORS issues. Ensure that the questions file is located at '${QUESTIONS_FILE_URL}'.<br><br>Error: ${e.message}</div>`;
     }
 
     // Event Listeners for global elements
@@ -232,17 +232,18 @@ function updateExportButton() {
 
     if (incomplete.length === 0) {
         exportArea.innerHTML = `
-            <button id="exportCsvBtn" class="w-full sm:w-auto h-12 px-6 bg-action text-inverse rounded hover:opacity-80 transition-opacity font-medium flex items-center justify-center">
+            <button id="exportCsvBtn" class="btn-primary w-full sm:w-auto">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 Download CSV
             </button>`;
         document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
     } else {
         const pills = incomplete.map(cat =>
-            `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-small border border-divider text-secondary bg-canvas">${escapeHtml(cat)}</span>`
+            `<span class="pill pill-neutral">${escapeHtml(cat)}</span>`
         ).join('');
         exportArea.innerHTML = `
-            <div class="flex flex-col gap-2 py-1 sm:max-w-xs">
-                <span class="text-small text-muted">Complete or skip all categories to download your results:</span>
+            <div class="flex flex-col gap-2.5 py-1 sm:max-w-xs">
+                <span class="text-small text-muted italic">Complete or skip all categories to download your results:</span>
                 <div class="flex flex-wrap gap-1.5">${pills}</div>
             </div>`;
     }
@@ -269,12 +270,12 @@ function updateCategoryCounters() {
         const counterContainer = document.querySelector(`.cat-counter[data-cat="${escapeHtml(cat)}"]`);
         if (counterContainer) {
             if (isSkippedCat) {
-                counterContainer.innerHTML = `<span class="italic text-muted">Skipped</span>`;
+                counterContainer.innerHTML = `<span class="italic text-muted text-small">Skipped</span>`;
             } else {
                 counterContainer.innerHTML = `
-                    <span class="font-medium px-3 py-1 rounded-full ${isComplete ? 'bg-selection text-link' : 'bg-canvas text-secondary border border-divider'} flex items-center gap-1.5 transition-colors">
+                    <span class="pill ${isComplete ? 'pill-complete' : 'pill-neutral'} transition-colors">
                         ${answeredCatQuestions} / ${totalCatQuestions} ${isComplete ? 'Completed' : 'Answered'}
-                        ${isComplete ? '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+                        ${isComplete ? '<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
                     </span>
                 `;
             }
@@ -408,43 +409,45 @@ function renderQuestionItem(q) {
 
     // Follow-up visual treatment: left border, tinted bg, animation only on first reveal
     const followUpClass = isFollowUp
-        ? `border-l-2 border-l-action bg-canvas${isNewlyRevealed ? ' followup-question' : ''}`
+        ? `border-l-2 border-l-action bg-[var(--color-action-tint)]${isNewlyRevealed ? ' followup-question' : ''}`
         : '';
     const followUpBadge = isFollowUp
-        ? `<div class="mb-2 flex items-center gap-1">
-               <span class="inline-flex items-center gap-1 text-[10px] font-semibold tracking-wide uppercase px-2 py-0.5 rounded-full bg-selection text-link select-none">
+        ? `<div class="mb-2.5 flex items-center gap-1">
+               <span class="inline-flex items-center gap-1 font-ui text-[10px] font-semibold tracking-[0.1em] uppercase px-2 py-0.5 rounded-full bg-selection text-link select-none">
                    <svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 10 20 15 15 20"/><path d="M4 4v7a4 4 0 0 0 4 4h12"/></svg>
                    Follow-up
                </span>
            </div>`
         : '';
-    
+
     return `
-        <div id="qitem_${q.id}" class="p-4 border-b border-divider ${followUpClass} ${isSkipped ? 'opacity-50' : ''}">
+        <div id="qitem_${q.id}" class="px-5 sm:px-6 py-5 border-b border-divider-soft last:border-b-0 transition-opacity duration-200 ${followUpClass} ${isSkipped ? 'opacity-50' : ''}">
             ${followUpBadge}
-            <div class="flex items-start gap-2">
-                <span class="flex-1 text-primary">${escapeHtml(q.question)}</span>
+            <div class="flex items-start gap-3">
+                <span class="flex-1 text-primary text-body leading-body">${escapeHtml(q.question)}</span>
                 ${q.infotip ? `
-                    <button id="info_${q.id}" class="info-tip-icon w-6 h-6 rounded-full bg-action text-inverse flex shrink-0 items-center justify-center transition-opacity hover:opacity-80" data-id="${q.id}">
+                    <button id="info_${q.id}" class="info-tip-icon" data-id="${q.id}" aria-label="More information">
                         ${InfoIcon}
                     </button>
                 ` : ''}
             </div>
-            ${q.description ? `<p class="mt-2 text-small italic text-muted">${escapeHtml(q.description)}</p>` : ''}
-            <div class="mt-3 flex gap-6 flex-wrap items-center">
+            ${q.description ? `<p class="mt-2 text-small leading-body italic text-muted">${escapeHtml(q.description)}</p>` : ''}
+            <div class="mt-4 flex gap-4 flex-wrap items-center">
                 ${q.type === 'text' ? `
-                <input type="text" class="text-input p-2 border border-divider rounded bg-canvas flex-1 text-primary focus:outline-none focus:border-action" data-id="${q.id}" value="${escapeHtml(answer === 'Skipped' ? '' : (answer || ''))}" placeholder="Enter your answer" ${isSkipped ? 'disabled' : ''} />
+                <input type="text" class="text-input flex-1" data-id="${q.id}" value="${escapeHtml(answer === 'Skipped' ? '' : (answer || ''))}" placeholder="Enter your answer" ${isSkipped ? 'disabled' : ''} />
                 ` : `
-                <label class="flex items-center gap-1 cursor-pointer">
-                    <input type="radio" class="radio-btn accent-[var(--color-action-primary-background)]" name="q_${q.id}" value="Yes" data-id="${q.id}" ${yesChecked} ${isSkipped ? 'disabled' : ''} />
-                    <span>Yes</span>
-                </label>
-                <label class="flex items-center gap-1 cursor-pointer">
-                    <input type="radio" class="radio-btn accent-[var(--color-action-primary-background)]" name="q_${q.id}" value="No" data-id="${q.id}" ${noChecked} ${isSkipped ? 'disabled' : ''} />
-                    <span>No</span>
-                </label>
+                <div class="choice-group">
+                    <label class="choice">
+                        <input type="radio" class="radio-btn" name="q_${q.id}" value="Yes" data-id="${q.id}" ${yesChecked} ${isSkipped ? 'disabled' : ''} />
+                        <span>Yes</span>
+                    </label>
+                    <label class="choice">
+                        <input type="radio" class="radio-btn" name="q_${q.id}" value="No" data-id="${q.id}" ${noChecked} ${isSkipped ? 'disabled' : ''} />
+                        <span>No</span>
+                    </label>
+                </div>
                 `}
-                <button class="skip-btn ml-auto text-small underline text-muted hover:text-link" data-id="${q.id}">
+                <button class="skip-btn link-subtle ml-auto" data-id="${q.id}">
                     ${isSkipped ? 'Unskip' : 'Skip'}
                 </button>
             </div>
@@ -475,7 +478,7 @@ function render() {
                 let hasVisibleQuestions = false;
                 
                 if (sub) {
-                    subHtml += `<div class="px-4 py-2 bg-canvas text-primary text-h3 font-heading leading-heading border-b border-divider">${escapeHtml(sub)}</div>`;
+                    subHtml += `<div class="px-5 sm:px-6 py-2.5 bg-canvas font-ui text-[0.72em] font-semibold tracking-[0.1em] uppercase text-secondary border-b border-divider-soft">${escapeHtml(sub)}</div>`;
                 }
                 
                 qs.forEach(q => {
@@ -501,29 +504,33 @@ function render() {
         }
 
         html += `
-            <div class="cat-container mb-6 border border-divider rounded bg-surface" data-cat="${escapeHtml(cat)}">
-                <div class="p-4 bg-canvas flex flex-col cursor-pointer cat-header-toggle select-none rounded-t">
-                    <div class="flex items-center gap-3">
-                        <h2 class="text-h2 font-heading leading-heading transition-colors ${isSkippedCat ? 'line-through text-muted' : ''}">
-                            ${escapeHtml(cat)}
-                        </h2>
-                        <div class="flex-1"></div>
-                        <div class="flex items-center gap-7">
-                            <button class="skip-cat-btn p-0 text-small underline z-10 hover:text-link text-muted" data-cat="${escapeHtml(cat)}">
+            <div class="cat-container mb-7" data-cat="${escapeHtml(cat)}">
+                <div class="px-5 sm:px-6 py-5 flex flex-col cursor-pointer cat-header-toggle select-none">
+                    <div class="flex items-start sm:items-center justify-between gap-4">
+                        <div class="min-w-0 flex-1">
+                            <h2 class="text-h2 font-heading leading-heading transition-colors ${isSkippedCat ? 'line-through text-muted' : 'text-primary'}">
+                                ${escapeHtml(cat)}
+                            </h2>
+                            <button class="skip-cat-btn link-subtle z-10 mt-2 sm:hidden" data-cat="${escapeHtml(cat)}">
+                                ${isSkippedCat ? 'Unskip' : 'Skip'}
+                            </button>
+                        </div>
+                        <div class="flex items-center gap-6 shrink-0">
+                            <button class="skip-cat-btn link-subtle z-10 hidden sm:inline-flex" data-cat="${escapeHtml(cat)}">
                                 ${isSkippedCat ? 'Unskip' : 'Skip'} Category
                             </button>
-                            <span class="toggle-cat-btn flex items-center text-muted transform transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}">
+                            <span class="toggle-cat-btn flex items-center justify-center w-7 h-7 rounded-full border border-divider-soft text-muted transform transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}">
                                 ${ChevronDownIcon}
                             </span>
                         </div>
                     </div>
-                    ${data.desc ? `<p class="mt-2 text-small text-secondary italic">${escapeHtml(data.desc)}</p>` : ''}
+                    ${data.desc ? `<p class="mt-2.5 text-small leading-body text-secondary italic">${escapeHtml(data.desc)}</p>` : ''}
                 </div>
-                <div class="cat-body ${isExpanded ? '' : 'hidden'} bg-surface">
+                <div class="cat-body ${isExpanded ? '' : 'hidden'} border-t border-divider-soft">
                     ${questionsHtml}
                 </div>
-                <div class="px-4 py-3 border-t border-divider flex justify-between items-center text-small rounded-b bg-canvas">
-                    <span class="text-muted">Category Status</span>
+                <div class="px-5 sm:px-6 py-3 border-t border-divider-soft flex justify-between items-center bg-canvas">
+                    <span class="font-ui text-[0.68em] font-semibold tracking-[0.1em] uppercase text-muted">Category Status</span>
                     <div class="cat-counter" data-cat="${escapeHtml(cat)}"></div>
                 </div>
             </div>
