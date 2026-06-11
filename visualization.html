@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Source+Sans+3:ital,wght@0,400..700;1,400..700&display=swap"
         rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
     <style>
@@ -34,8 +34,8 @@
             --text-mute: var(--color-text-secondary);
             --text-dim: var(--color-text-muted);
             --blue: var(--color-text-link);
-            --green: #27ae60;
-            --red: #e74c3c;
+            --green: #787848;
+            --red: #875231;
         }
 
         body {
@@ -145,7 +145,7 @@
         .upload-zone:hover,
         .upload-zone.drag-over {
             border-color: var(--blue);
-            background: rgba(0, 73, 132, 0.04);
+            background: rgba(135, 82, 49, 0.04);
             box-shadow: var(--shadow-card-hover);
         }
 
@@ -320,7 +320,7 @@
         }
 
         tbody tr:hover {
-            background: rgba(0, 73, 132, 0.025);
+            background: rgba(135, 82, 49, 0.025);
         }
 
         .score-bar-wrap {
@@ -525,7 +525,8 @@
             .catch(e => console.error("Failed to load questions from JSON:", e));
 
         // ── Palette ────────────────────────────────────────────────────────
-        const CHART_COLOR = { solid: '#004984', fill: 'rgba(0,73,132,0.15)' };
+        const SURFACE = getComputedStyle(document.documentElement).getPropertyValue('--color-surface').trim();
+        const CHART_COLOR = { solid: SURFACE, fill: SURFACE + '26' /* ~0.15 alpha */ };
 
         // ── State ──────────────────────────────────────────────────────────
         let datasets = [];        // [{ id, name, rows: [{category, question, answer, weight}] }]
@@ -810,13 +811,13 @@
                                 color: 'rgba(102, 102, 102, 0.85)',
                                 backdropColor: 'transparent',
                                 callback: v => v + '%',
-                                font: { size: 10, family: "'Instrument Sans', sans-serif" }
+                                font: { size: 10, family: "'Source Sans 3', sans-serif" }
                             },
                             grid: { color: 'rgba(128, 128, 128, 0.22)' },
                             angleLines: { color: 'rgba(128, 128, 128, 0.28)' },
                             pointLabels: {
                                 color: '#444444',
-                                font: { size: 12, weight: '500', family: "'Instrument Sans', sans-serif" }
+                                font: { size: 12, weight: '500', family: "'Source Sans 3', sans-serif" }
                             }
                         }
                     }

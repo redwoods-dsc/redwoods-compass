@@ -50,7 +50,7 @@ async function init() {
         render(); // render initial categories
     } catch (e) {
         console.error('Failed to load questions JSON:', e);
-        categoriesContainer.innerHTML = `<div class="text-[#b3261e] p-5 border border-[#f28b82] rounded-2xl bg-[#f28b82]/10 mb-4 text-body leading-body"> Failed to load questions. Make sure you are running a local server to avoid CORS issues. Ensure that the questions file is located at '${QUESTIONS_FILE_URL}'.<br><br>Error: ${e.message}</div>`;
+        categoriesContainer.innerHTML = `<div class="text-[#875231] p-5 border border-[#875231]/40 rounded-2xl bg-[#875231]/10 mb-4 text-body leading-body"> Failed to load questions. Make sure you are running a local server to avoid CORS issues. Ensure that the questions file is located at '${QUESTIONS_FILE_URL}'.<br><br>Error: ${e.message}</div>`;
     }
 
     // Event Listeners for global elements

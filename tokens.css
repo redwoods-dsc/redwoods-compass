@@ -1,25 +1,28 @@
 :root {
     /* Color Tokens — brand palette (do not change without brand approval) */
-    --color-background-canvas: #f9f4ef;
+    --color-background-canvas: #f2efe4;
     --color-background-surface: #ffffff;
     --color-background-surface-subtle: rgba(255, 255, 255, 0.5);
 
+    /* Brand semantic surface — used for data viz (radar chart, score bars) */
+    --color-surface: #787848;
+
     --color-text-primary: #444444;
-    --color-text-secondary: #666666;
-    --color-text-muted: #666666;
+    --color-text-secondary: #888888;
+    --color-text-muted: #888888;
     --color-text-inverse: #ffffff;
-    --color-text-link: #004984;
+    --color-text-link: #875231;
 
-    --color-border-divider: #808080;
+    --color-border-divider: #888888;
 
-    --color-action-primary-background: #004984;
-    --color-action-primary-background-hover: rgba(0, 73, 132, 0.9);
-    --color-action-selection-background: #b3d4fd;
+    --color-action-primary-background: #875231;
+    --color-action-primary-background-hover: rgba(135, 82, 49, 0.9);
+    --color-action-selection-background: rgba(135, 82, 49, 0.22);
 
     /* Derived tints — brand colors at reduced opacity only */
-    --color-divider-soft: rgba(128, 128, 128, 0.35);
-    --color-action-tint: rgba(0, 73, 132, 0.05);
-    --color-action-soft: rgba(0, 73, 132, 0.18);
+    --color-divider-soft: rgba(136, 136, 136, 0.35);
+    --color-action-tint: rgba(135, 82, 49, 0.05);
+    --color-action-soft: rgba(135, 82, 49, 0.18);
 
     /* Elevation */
     --shadow-card: 0 1px 2px rgba(68, 68, 68, 0.05), 0 4px 16px -4px rgba(68, 68, 68, 0.08);
@@ -31,9 +34,9 @@
     --radius-control: 10px;
 
     /* Typography Tokens */
-    --font-family-heading: "Fraunces", "Source Serif 4", serif;
-    --font-family-body: "Source Serif 4", "Source Serif", serif;
-    --font-family-ui: "Instrument Sans", "Helvetica Neue", sans-serif;
+    --font-family-heading: "Source Serif 4", serif;
+    --font-family-body: "Source Serif 4", serif;
+    --font-family-ui: "Source Sans 3", sans-serif;
 
     --font-weight-body: 400;
     --font-weight-heading: 600;
