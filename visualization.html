@@ -7,6 +7,12 @@
     <title>Redwoods Compass: Results</title>
     <meta property="og:title" content="Redwoods Compass: Results">
     <link rel="stylesheet" href="tokens.css">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400..600&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
     <style>
         /* ── Reset & Base ─────────────────────────────────────────── */
@@ -23,7 +29,7 @@
             --bg-card: var(--color-background-surface);
             --bg-header: var(--color-background-surface);
             --bg-input: var(--color-background-canvas);
-            --border: var(--color-border-divider);
+            --border: var(--color-divider-soft);
             --text-primary: var(--color-text-primary);
             --text-mute: var(--color-text-secondary);
             --text-dim: var(--color-text-muted);
@@ -41,6 +47,39 @@
             /* Forces scrollbar to prevent horizontal jump */
         }
 
+        ::selection {
+            background: var(--color-action-selection-background);
+        }
+
+        /* Paper grain overlay */
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            pointer-events: none;
+            opacity: 0.30;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.08'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Faded redwood illustration anchoring the page */
+        .trees-backdrop {
+            position: fixed;
+            right: -60px;
+            bottom: -40px;
+            width: 420px;
+            opacity: 0.07;
+            pointer-events: none;
+            user-select: none;
+            z-index: 0;
+        }
+
+        @media (max-width: 900px) {
+            .trees-backdrop {
+                display: none;
+            }
+        }
+
         /* Custom scrollbars to match index.html */
         ::-webkit-scrollbar {
             width: 8px;
@@ -48,11 +87,11 @@
         }
 
         ::-webkit-scrollbar-track {
-            background: var(--color-background-surface);
+            background: var(--color-background-canvas);
         }
 
         ::-webkit-scrollbar-thumb {
-            background: var(--color-border-divider);
+            background: var(--color-divider-soft);
             border-radius: 4px;
         }
 
@@ -60,33 +99,54 @@
             background: var(--color-text-muted);
         }
 
+        /* ── Typography ───────────────────────────────────────────── */
+        .eyebrow {
+            font-family: var(--font-family-ui);
+            font-size: 0.66em;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--color-text-link);
+        }
+
+        .card-title {
+            font-family: var(--font-family-heading);
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            font-size: 1.1em;
+        }
+
         /* ── Layout ───────────────────────────────────────────────── */
         .main-content {
             max-width: 960px;
             margin: 0 auto;
-            padding: 18px 20px 60px;
+            padding: 18px 20px 80px;
+            position: relative;
+            z-index: 10;
         }
 
         /* ── Upload Zone ──────────────────────────────────────────── */
         .upload-section {
-            margin-bottom: 28px;
+            margin-bottom: 32px;
         }
 
         .upload-zone {
-            border: 2px dashed var(--border);
-            border-radius: 12px;
-            padding: 36px 24px;
+            border: 1.5px dashed var(--color-divider-soft);
+            border-radius: var(--radius-card);
+            padding: 40px 24px;
             text-align: center;
             cursor: pointer;
-            transition: border-color 0.2s, background 0.2s;
+            transition: border-color 0.2s, background 0.2s, box-shadow 0.25s;
             background: var(--bg-card);
+            box-shadow: var(--shadow-card);
             position: relative;
         }
 
         .upload-zone:hover,
         .upload-zone.drag-over {
             border-color: var(--blue);
-            background: rgba(0, 73, 132, 0.06);
+            background: rgba(0, 73, 132, 0.04);
+            box-shadow: var(--shadow-card-hover);
         }
 
         .upload-zone input[type="file"] {
@@ -99,15 +159,18 @@
         }
 
         .upload-icon {
-            width: 48px;
-            height: 48px;
-            margin: 0 auto 12px;
-            color: var(--text-mute);
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 14px;
+            color: var(--blue);
+            opacity: 0.75;
         }
 
         .upload-zone h2 {
-            font-size: 1rem;
+            font-family: var(--font-family-heading);
+            font-size: 1.05rem;
             font-weight: 600;
+            letter-spacing: -0.01em;
             margin-bottom: 6px;
         }
 
@@ -117,8 +180,10 @@
         }
 
         .upload-zone .hint {
-            margin-top: 8px;
-            font-size: 0.78rem;
+            margin-top: 10px;
+            font-family: var(--font-family-ui);
+            font-size: 0.7rem;
+            letter-spacing: 0.04em;
             color: var(--text-dim);
         }
 
@@ -127,18 +192,21 @@
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 14px;
+            margin-top: 16px;
         }
 
         .dataset-pill {
             display: flex;
             align-items: center;
             gap: 8px;
-            padding: 6px 12px;
+            padding: 6px 14px;
             border-radius: 999px;
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            font-size: 0.82rem;
+            border: 1px solid var(--color-divider-soft);
+            box-shadow: var(--shadow-card);
+            font-family: var(--font-family-ui);
+            font-size: 0.76rem;
+            font-weight: 500;
             animation: fadeIn 0.2s ease;
         }
 
@@ -168,45 +236,39 @@
         /* ── Empty State ──────────────────────────────────────────── */
         .empty-state {
             text-align: center;
-            padding: 20px 20px 40px;
+            padding: 8px 20px 36px;
             color: var(--text-mute);
-        }
-
-        .empty-state img {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 16px;
-            opacity: 0.3;
-            display: block;
         }
 
         .empty-state p {
             font-size: 0.95rem;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
         .empty-state a {
             color: var(--blue);
-            text-decoration: none;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: var(--color-action-soft);
+            transition: text-decoration-color 0.15s;
         }
 
         .empty-state a:hover {
-            text-decoration: underline;
+            text-decoration-color: var(--blue);
         }
 
         /* ── Chart Card ───────────────────────────────────────────── */
         .chart-card {
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 28px;
-            margin-bottom: 24px;
+            border: 1px solid var(--color-divider-soft);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 32px;
+            margin-bottom: 28px;
         }
 
         .chart-card h2 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
             color: var(--text-primary);
         }
 
@@ -219,16 +281,15 @@
         /* ── Scores Table ─────────────────────────────────────────── */
         .scores-card {
             background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
+            border: 1px solid var(--color-divider-soft);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
             overflow: hidden;
         }
 
         .scores-card h2 {
-            font-size: 1rem;
-            font-weight: 600;
-            padding: 18px 20px 14px;
-            border-bottom: 1px solid var(--border);
+            padding: 22px 24px 16px;
+            border-bottom: 1px solid var(--color-divider-soft);
         }
 
         table {
@@ -240,17 +301,18 @@
         thead th {
             background: var(--bg-header);
             color: var(--text-mute);
+            font-family: var(--font-family-ui);
             font-weight: 600;
             text-align: left;
-            padding: 10px 16px;
-            font-size: 0.78rem;
+            padding: 10px 20px;
+            font-size: 0.7rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
         }
 
         tbody td {
-            padding: 10px 16px;
-            border-bottom: 1px solid var(--border);
+            padding: 12px 24px;
+            border-bottom: 1px solid var(--color-divider-soft);
         }
 
         tbody tr:last-child td {
@@ -258,19 +320,19 @@
         }
 
         tbody tr:hover {
-            background: rgba(255, 255, 255, 0.03);
+            background: rgba(0, 73, 132, 0.025);
         }
 
         .score-bar-wrap {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
         .score-bar-track {
             flex: 1;
             height: 6px;
-            background: var(--bg-input);
+            background: var(--color-divider-soft);
             border-radius: 4px;
             overflow: hidden;
         }
@@ -278,13 +340,15 @@
         .score-bar-fill {
             height: 100%;
             border-radius: 4px;
-            transition: width 0.5s ease;
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .score-pct {
-            font-size: 0.82rem;
+            font-family: var(--font-family-ui);
+            font-size: 0.78rem;
             font-weight: 600;
-            min-width: 36px;
+            font-variant-numeric: tabular-nums;
+            min-width: 38px;
             text-align: right;
         }
 
@@ -300,14 +364,15 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 14px;
-            margin-top: 18px;
+            margin-top: 20px;
         }
 
         .legend-item {
             display: flex;
             align-items: center;
-            gap: 6px;
-            font-size: 0.82rem;
+            gap: 7px;
+            font-family: var(--font-family-ui);
+            font-size: 0.78rem;
             color: var(--text-mute);
         }
 
@@ -316,6 +381,24 @@
             height: 10px;
             border-radius: 50%;
             flex-shrink: 0;
+        }
+
+        /* ── Back link ────────────────────────────────────────────── */
+        .back-link {
+            font-family: var(--font-family-ui);
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            color: var(--text-mute);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.15s;
+        }
+
+        .back-link:hover {
+            color: var(--blue);
         }
 
         /* ── Animations ───────────────────────────────────────────── */
@@ -334,23 +417,43 @@
         .chart-section {
             animation: fadeIn 0.3s ease;
         }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .chart-section,
+            .dataset-pill,
+            .score-bar-fill {
+                animation: none;
+                transition: none;
+            }
+        }
     </style>
 </head>
 
 <body>
+    <img src="resources/trees.svg" alt="" class="trees-backdrop" aria-hidden="true" />
 
     <!-- ── Main ───────────────────────────────────────────────────────── -->
     <main class="main-content">
 
+        <!-- Back to questionnaire -->
+        <div style="margin-top: 8px;">
+            <a href="index.html" class="back-link">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                Back to questionnaire
+            </a>
+        </div>
+
         <!-- Header / Logo -->
-        <div style="display: flex; justify-content: center; margin-top: 18px; margin-bottom: 36px;">
+        <div style="display: flex; justify-content: center; margin-top: 14px; margin-bottom: 40px;">
             <img src="resources/logo.svg" alt="Redwoods Compass Logo" style="height: 72px;" />
         </div>
 
         <!-- Always-visible intro -->
-        <div style="max-width: 480px; margin: 0 auto 32px; text-align: left;">
-            <h1 style="font-size: var(--font-size-heading-1); font-family: var(--font-family-heading); line-height: var(--line-height-heading); color: var(--color-text-primary); margin-bottom: 8px; text-align: center;">See the full picture.</h1>
-            <p style="margin-bottom: 0;">Upload your results, or gather your whole team's, to visualize how your design system program scores across every category. Use the spider graph as a starting point for discussion: where does the shape surprise you? Which areas do you want to prioritise? Where were you expecting different results?</p>
+        <div style="max-width: 520px; margin: 0 auto 36px; text-align: left;">
+            <p class="eyebrow" style="text-align: center; margin-bottom: 16px;">Team Results</p>
+            <h1 style="font-size: var(--font-size-heading-1); font-family: var(--font-family-heading); font-weight: var(--font-weight-heading); letter-spacing: -0.015em; line-height: var(--line-height-heading); color: var(--color-text-primary); margin-bottom: 18px; text-align: center;">See the <em>full</em> picture.</h1>
+            <p style="margin-bottom: 0; color: var(--color-text-secondary); line-height: var(--line-height-body); text-align: center;">Upload your results, or gather your whole team's, to visualize how your design system program scores across every category. Use the spider graph as a starting point for discussion: where does the shape surprise you? Which areas do you want to prioritise? Where were you expecting different results?</p>
         </div>
 
         <div id="emptyState" class="empty-state">
@@ -371,12 +474,12 @@
                     <line x1="12" y1="3" x2="12" y2="15" />
                 </svg>
                 <h2>Upload CSV Results</h2>
-                <p>Drag & drop one or more CSV files, or click to browse</p>
+                <p>Drag &amp; drop one or more CSV files, or click to browse</p>
                 <p class="hint">CSV must be exported from the Redwoods Compass Questionnaire</p>
             </div>
 
             <!-- Privacy note -->
-            <p style="margin-top: 10px; font-size: 0.78rem; color: var(--text-dim); text-align: center;">
+            <p style="margin-top: 12px; font-family: var(--font-family-ui); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--text-dim); text-align: center;">
                 <svg style="display: inline; vertical-align: -2px; margin-right: 4px;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 Your data never leaves your device. All processing happens locally in your browser — nothing is uploaded or stored.
             </p>
@@ -390,7 +493,7 @@
 
             <!-- Radar Chart -->
             <div class="chart-card">
-                <h2>Category Scores — Spider Chart</h2>
+                <h2 class="card-title">Category Scores — Spider Chart</h2>
                 <div class="chart-wrapper">
                     <canvas id="radarChart"></canvas>
                 </div>
@@ -399,7 +502,7 @@
 
             <!-- Scores table -->
             <div class="scores-card">
-                <h2>Category Breakdown</h2>
+                <h2 class="card-title">Category Breakdown</h2>
                 <div id="scoresTableWrap"></div>
             </div>
 
@@ -699,16 +802,16 @@
                             max: 100,
                             ticks: {
                                 stepSize: 25,
-                                color: 'var(--color-text-secondary)',
+                                color: 'rgba(102, 102, 102, 0.85)',
                                 backdropColor: 'transparent',
                                 callback: v => v + '%',
-                                font: { size: 10 }
+                                font: { size: 10, family: "'Instrument Sans', sans-serif" }
                             },
-                            grid: { color: 'var(--color-border-divider)', opacity: 0.2 },
-                            angleLines: { color: 'var(--color-border-divider)', opacity: 0.3 },
+                            grid: { color: 'rgba(128, 128, 128, 0.22)' },
+                            angleLines: { color: 'rgba(128, 128, 128, 0.28)' },
                             pointLabels: {
-                                color: 'var(--color-text-primary)',
-                                font: { size: 12, weight: '500' }
+                                color: '#444444',
+                                font: { size: 12, weight: '500', family: "'Instrument Sans', sans-serif" }
                             }
                         }
                     }
