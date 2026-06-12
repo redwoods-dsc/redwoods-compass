@@ -406,11 +406,10 @@
       },
       {
         "Subcategory": "Are all teams on the same design tooling?",
-        "Question": "Does it happen in a code generating tool or static artifacts tool?",
-        "Description": "",
+        "Question": "Does your prototyping tool generate functional code (rather than only static visual mockups)?",
+        "Description": "Code-generating tools (e.g., coded prototypes) produce usable output. Static-artifacts tools (e.g., Figma) produce visual-only mockups.",
         "Answer": "",
         "weight": 0,
-        "type": "text",
         "showIf": {
           "questionId": "infra_prototyping",
           "equals": "Yes"

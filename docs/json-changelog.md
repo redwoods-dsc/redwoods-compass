@@ -4,6 +4,15 @@ A plain log of changes made to any JSON file in the project.
 
 ---
 
+**Date:** 2026-06-12
+**File:** `src/redwoods_compass_questions_v1.0.json`
+**Change:** `Infrastructure` → Detailed description of changes:
+- Question text "Does it happen in a code generating tool or static artifacts tool?" changed to "Does your prototyping tool generate functional code (rather than only static visual mockups)?" to make it answerable as a yes/no question.
+- Added a description clarifying that code-generating tools (e.g., coded prototypes) produce usable output, while static-artifacts tools (e.g., Figma) produce visual-only mockups.
+- Removed the `"type": "text"` field so the question renders as a standard Yes/No input. `"weight"` remains `0` since this question is collected for informational/research purposes and does not factor into the visualization score.
+
+---
+
 **Date:** 2026-06-10
 **File:** `src/redwoods_compass_questions_v1.0.json`
 **Change:** `Authority` → Added new questions:
