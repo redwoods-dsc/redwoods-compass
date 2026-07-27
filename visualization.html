@@ -495,37 +495,8 @@
             </div>
         </div>
 
-        <!-- Chart + table (hidden until data loaded) -->
-        <div id="vizSection" style="display:none;" class="chart-section">
-
-            <!-- Radar Chart -->
-            <div class="chart-card">
-                <h2 class="card-title">Category Scores — Spider Chart</h2>
-                <div class="chart-wrapper">
-                    <canvas id="radarChart"></canvas>
-                </div>
-                <div class="chart-legend" id="chartLegend"></div>
-            </div>
-
-            <!-- Scores table -->
-            <div class="scores-card">
-                <h2 class="card-title">Category Breakdown</h2>
-                <div id="scoresTableWrap"></div>
-            </div>
-
-        </div>
-
-        <!-- Upload -->
+        <!-- Upload — the controls (drop zone + loaded-result chips) lead the page -->
         <section class="upload-section">
-            <!-- Download CTA — only shown when results were carried over from the questionnaire -->
-            <div id="downloadCta" style="display:none; text-align:center; margin-bottom: 28px;">
-                <button id="downloadCsvBtn" class="btn-primary">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download your results
-                </button>
-                <p style="margin-top: 10px; color: var(--text-mute); font-size: 0.85rem;">Save your own results so you can share them with your team.</p>
-            </div>
-
             <div class="upload-zone" id="uploadZone">
                 <input type="file" id="fileInput" accept=".csv" multiple>
                 <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -549,6 +520,35 @@
             <!-- Dataset pills -->
             <div class="datasets-list" id="datasetsList"></div>
         </section>
+
+        <!-- Chart + table (hidden until data loaded) -->
+        <div id="vizSection" style="display:none;" class="chart-section">
+
+            <!-- Radar Chart -->
+            <div class="chart-card">
+                <h2 class="card-title">Category Scores — Spider Chart</h2>
+                <div class="chart-wrapper">
+                    <canvas id="radarChart"></canvas>
+                </div>
+                <div class="chart-legend" id="chartLegend"></div>
+            </div>
+
+            <!-- Scores table -->
+            <div class="scores-card">
+                <h2 class="card-title">Category Breakdown</h2>
+                <div id="scoresTableWrap"></div>
+            </div>
+
+        </div>
+
+        <!-- Download CTA — only shown when results were carried over from the questionnaire -->
+        <div id="downloadCta" style="display:none; text-align:center;">
+            <button id="downloadCsvBtn" class="btn-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download your results
+            </button>
+            <p style="margin-top: 10px; color: var(--text-mute); font-size: 0.85rem;">Save your own results so you can share them with your team.</p>
+        </div>
 
     </main>
 
