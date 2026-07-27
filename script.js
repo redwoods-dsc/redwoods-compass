@@ -16,6 +16,7 @@ const toggleSubEl = document.getElementById('toggleSub');
 const categoriesContainer = document.getElementById('categoriesContainer');
 const exportArea = document.getElementById('exportArea');
 const resetBtn = document.getElementById('resetBtn');
+const nextStepBtn = document.getElementById('nextStepBtn');
 const progressText = document.getElementById('progressText');
 const progressBar = document.getElementById('progressBar');
 const tooltipEl = document.getElementById('tooltip');
@@ -62,6 +63,9 @@ async function init() {
 
     // export button is rendered dynamically by updateExportButton()
     if (resetBtn) resetBtn.addEventListener('click', resetAll);
+
+    // Carry the current answers over to the visualization page before navigating
+    if (nextStepBtn) nextStepBtn.addEventListener('click', stashResultsForVisualization);
 
     // Document click to close tooltip if clicking outside
     document.addEventListener('click', (e) => {
@@ -615,7 +619,9 @@ function csvEscape(value) {
     return '"' + str.replace(/"/g, '""') + '"';
 }
 
-function exportCSV() {
+// Builds the CSV that both the download button and the visualization hand-off use.
+// Columns must stay in sync with the parser in visualization.html.
+function buildCSV() {
     const head = ['Category', 'Subcategory', 'Question', 'Weight', 'Answer'].map(csvEscape).join(',') + '\n';
     let rows = [];
 
@@ -638,14 +644,35 @@ function exportCSV() {
     const timestamp = `${year}${month}${day}_${hours}${minutes}${seconds}`;
     const randomSuffix = Math.random().toString(36).substring(2, 6).toUpperCase();
 
-    const csvContent = head + rows.join('\n');
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    return {
+        csv: head + rows.join('\n'),
+        filename: `results_${timestamp}_${randomSuffix}.csv`
+    };
+}
+
+function exportCSV() {
+    const { csv, filename } = buildCSV();
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `results_${timestamp}_${randomSuffix}.csv`;
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
+}
+
+// Hands the current answers to visualization.html so it can render them on arrival
+// without the user having to download-then-upload their own file.
+function stashResultsForVisualization() {
+    if (Object.keys(answers).length === 0 && skippedCats.size === 0) {
+        // Nothing answered yet — leave any previous hand-off untouched.
+        return;
+    }
+    try {
+        localStorage.setItem('compassResults', JSON.stringify(buildCSV()));
+    } catch (e) {
+        console.error('Failed to stash results for visualization:', e);
+    }
 }
 
 function saveState() {
@@ -661,6 +688,7 @@ function resetAll() {
         answers = {};
         skippedCats = new Set();
         localStorage.removeItem('compassState');
+        localStorage.removeItem('compassResults');
         updateVisibleQuestions();
         render();
     }

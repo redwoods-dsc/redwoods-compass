@@ -125,6 +125,38 @@
             z-index: 10;
         }
 
+        /* ── Buttons ──────────────────────────────────────────────── */
+        /* Mirrors .btn-primary in index.html so both pages share one look. */
+        .btn-primary {
+            font-family: var(--font-family-ui);
+            font-weight: 600;
+            font-size: 0.82em;
+            letter-spacing: 0.02em;
+            color: var(--color-text-inverse);
+            background: var(--color-action-primary-background);
+            border: none;
+            border-radius: 999px;
+            height: 3rem;
+            padding: 0 1.75rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            box-shadow: var(--shadow-card);
+            transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-action-primary-background-hover);
+            box-shadow: var(--shadow-card-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
         /* ── Upload Zone ──────────────────────────────────────────── */
         .upload-section {
             margin-bottom: 32px;
@@ -462,31 +494,6 @@
             </div>
         </div>
 
-        <!-- Upload -->
-        <section class="upload-section">
-            <div class="upload-zone" id="uploadZone">
-                <input type="file" id="fileInput" accept=".csv" multiple>
-                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="17 8 12 3 7 8" />
-                    <line x1="12" y1="3" x2="12" y2="15" />
-                </svg>
-                <h2>Upload CSV Results</h2>
-                <p>Drag &amp; drop one or more CSV files, or click to browse</p>
-                <p class="hint">CSV must be exported from the Redwoods Compass Questionnaire</p>
-            </div>
-
-            <!-- Privacy note -->
-            <p style="margin-top: 12px; font-family: var(--font-family-ui); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--text-dim); text-align: center;">
-                <svg style="display: inline; vertical-align: -2px; margin-right: 4px;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                Your data never leaves your device. All processing happens locally in your browser — nothing is uploaded or stored.
-            </p>
-
-            <!-- Dataset pills -->
-            <div class="datasets-list" id="datasetsList"></div>
-        </section>
-
         <!-- Chart + table (hidden until data loaded) -->
         <div id="vizSection" style="display:none;" class="chart-section">
 
@@ -507,6 +514,41 @@
 
         </div>
 
+        <!-- Upload -->
+        <section class="upload-section">
+            <!-- Download CTA — only shown when results were carried over from the questionnaire -->
+            <div id="downloadCta" style="display:none; text-align:center; margin-bottom: 28px;">
+                <button id="downloadCsvBtn" class="btn-primary">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    Download CSV
+                </button>
+                <p style="margin-top: 10px; color: var(--text-mute); font-size: 0.85rem;">Save your own results so you can share them with your team.</p>
+            </div>
+
+            <div class="upload-zone" id="uploadZone">
+                <input type="file" id="fileInput" accept=".csv" multiple>
+                <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <h2 id="uploadTitle">Upload CSV Results</h2>
+                <p id="uploadMergeNote" style="display:none; margin-bottom: 6px;">Add your team's results to merge the data and see your team's combined visualization.</p>
+                <p>Drag &amp; drop one or more CSV files, or click to browse</p>
+                <p class="hint">CSV must be exported from the Redwoods Compass Questionnaire</p>
+            </div>
+
+            <!-- Privacy note -->
+            <p style="margin-top: 12px; font-family: var(--font-family-ui); font-size: 0.72rem; letter-spacing: 0.02em; color: var(--text-dim); text-align: center;">
+                <svg style="display: inline; vertical-align: -2px; margin-right: 4px;" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Your data never leaves your device. All processing happens locally in your browser — nothing is uploaded or stored.
+            </p>
+
+            <!-- Dataset pills -->
+            <div class="datasets-list" id="datasetsList"></div>
+        </section>
+
     </main>
 
     <script>
@@ -522,7 +564,10 @@
                     }
                 });
             })
-            .catch(e => console.error("Failed to load questions from JSON:", e));
+            .catch(e => console.error("Failed to load questions from JSON:", e))
+            // Auto-load only once VALID_QUESTIONS has settled, otherwise the version
+            // check below would flag every question as unknown.
+            .finally(() => loadOwnResults());
 
         // ── Palette ────────────────────────────────────────────────────────
         const SURFACE = getComputedStyle(document.documentElement).getPropertyValue('--color-surface').trim();
@@ -532,6 +577,7 @@
         let datasets = [];        // [{ id, name, rows: [{category, question, answer, weight}] }]
         let radarChart = null;
         let nextId = 0;
+        let ownResults = null;    // { csv, filename } handed over from the questionnaire
 
         // ── DOM ────────────────────────────────────────────────────────────
         const uploadZone = document.getElementById('uploadZone');
@@ -541,6 +587,44 @@
         const emptyState = document.getElementById('emptyState');
         const chartLegend = document.getElementById('chartLegend');
         const scoresTableWrap = document.getElementById('scoresTableWrap');
+        const downloadCta = document.getElementById('downloadCta');
+        const downloadCsvBtn = document.getElementById('downloadCsvBtn');
+        const uploadTitle = document.getElementById('uploadTitle');
+        const uploadMergeNote = document.getElementById('uploadMergeNote');
+
+        // ── Results carried over from the questionnaire ────────────────────
+        // script.js writes `compassResults` to localStorage when "Next Step" is
+        // clicked, so the user's own answers are already charted on arrival.
+        function loadOwnResults() {
+            let stashed = null;
+            try {
+                stashed = JSON.parse(localStorage.getItem('compassResults') || 'null');
+            } catch (e) {
+                console.error('Failed to read carried-over results:', e);
+                return;
+            }
+            if (!stashed || !stashed.csv) return;
+
+            const before = datasets.length;
+            processCSV('Your results.csv', stashed.csv);
+            if (datasets.length === before) return; // rejected by the parser or version check
+
+            ownResults = stashed;
+            downloadCta.style.display = 'block';
+            uploadTitle.textContent = 'Upload more CSV results';
+            uploadMergeNote.style.display = 'block';
+        }
+
+        downloadCsvBtn.addEventListener('click', () => {
+            if (!ownResults) return;
+            const blob = new Blob([ownResults.csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = ownResults.filename || 'results.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
 
         // ── Drag & drop ────────────────────────────────────────────────────
         uploadZone.addEventListener('dragover', e => {
@@ -608,6 +692,9 @@
         // VALID_QUESTIONS, so any unrecognised question genuinely signals a
         // different questionnaire version.
         function unknownQuestions(rows) {
+            // No authoritative list (fetch failed or still in flight) — can't judge,
+            // so don't flag anything rather than flagging everything.
+            if (VALID_QUESTIONS.size === 0) return [];
             const seen = new Set();
             const unknown = [];
             rows.forEach(r => {
