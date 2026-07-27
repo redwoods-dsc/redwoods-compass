@@ -448,6 +448,7 @@
 
         .chart-section {
             animation: fadeIn 0.3s ease;
+            margin-bottom: 40px;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -520,7 +521,7 @@
             <div id="downloadCta" style="display:none; text-align:center; margin-bottom: 28px;">
                 <button id="downloadCsvBtn" class="btn-primary">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    Download CSV
+                    Download your results
                 </button>
                 <p style="margin-top: 10px; color: var(--text-mute); font-size: 0.85rem;">Save your own results so you can share them with your team.</p>
             </div>
@@ -533,10 +534,10 @@
                     <polyline points="17 8 12 3 7 8" />
                     <line x1="12" y1="3" x2="12" y2="15" />
                 </svg>
-                <h2 id="uploadTitle">Upload CSV Results</h2>
+                <h2 id="uploadTitle">Upload results</h2>
                 <p id="uploadMergeNote" style="display:none; margin-bottom: 6px;">Add your team's results to merge the data and see your team's combined visualization.</p>
-                <p>Drag &amp; drop one or more CSV files, or click to browse</p>
-                <p class="hint">CSV must be exported from the Redwoods Compass Questionnaire</p>
+                <p>Drag &amp; drop one or more files, or click to browse</p>
+                <p class="hint">Results must be exported from the Redwoods Compass Questionnaire</p>
             </div>
 
             <!-- Privacy note -->
@@ -611,7 +612,7 @@
 
             ownResults = stashed;
             downloadCta.style.display = 'block';
-            uploadTitle.textContent = 'Upload more CSV results';
+            uploadTitle.textContent = 'Upload more results';
             uploadMergeNote.style.display = 'block';
         }
 
