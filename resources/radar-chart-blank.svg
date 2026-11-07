@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800" role="img" aria-label="Blank Redwoods Compass radar chart with the six category axes">
+  <title>Redwoods Compass — blank radar chart</title>
+  <g fill="none" stroke-linejoin="miter">
+    <path d="M 382 317.07 L 453.82 358.53 L 453.82 441.47 L 382 482.93 L 310.18 441.47 L 310.18 358.53 Z" stroke="rgba(128, 128, 128, 0.22)" stroke-width="1" />
+    <path d="M 382 234.13 L 525.65 317.07 L 525.65 482.93 L 382 565.87 L 238.35 482.93 L 238.35 317.07 Z" stroke="rgba(128, 128, 128, 0.22)" stroke-width="1" />
+    <path d="M 382 151.2 L 597.47 275.6 L 597.47 524.4 L 382 648.8 L 166.53 524.4 L 166.53 275.6 Z" stroke="rgba(128, 128, 128, 0.22)" stroke-width="1" />
+    <path d="M 382 68.26 L 669.29 234.13 L 669.29 565.87 L 382 731.74 L 94.71 565.87 L 94.71 234.13 Z" stroke="rgba(128, 128, 128, 0.22)" stroke-width="1" />
+    <path d="M 382 400 L 94.71 234.13" stroke="rgba(128, 128, 128, 0.28)" stroke-width="1" />
+    <path d="M 382 400 L 94.71 565.87" stroke="rgba(128, 128, 128, 0.28)" stroke-width="1" />
+    <path d="M 382 400 L 382 731.74" stroke="rgba(128, 128, 128, 0.28)" stroke-width="1" />
+    <path d="M 382 400 L 669.29 565.87" stroke="rgba(128, 128, 128, 0.28)" stroke-width="1" />
+    <path d="M 382 400 L 669.29 234.13" stroke="rgba(128, 128, 128, 0.28)" stroke-width="1" />
+    <path d="M 382 400 L 382 68.26" stroke="rgba(128, 128, 128, 0.28)" stroke-width="1" />
+  </g>
+  <g>
+    <text x="84.32" y="220.93" fill="#444444" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="500" text-anchor="end" dominant-baseline="central">Infrastructure</text>
+    <text x="84.32" y="579.07" fill="#444444" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="500" text-anchor="end" dominant-baseline="central">Investment</text>
+    <text x="382" y="750.94" fill="#444444" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="500" text-anchor="middle" dominant-baseline="central">People</text>
+    <text x="679.68" y="579.07" fill="#444444" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="500" text-anchor="start" dominant-baseline="central">Resource Lifecycle</text>
+    <text x="679.68" y="220.93" fill="#444444" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="500" text-anchor="start" dominant-baseline="central">Alignment</text>
+    <text x="382" y="49.06" fill="#444444" font-family="'Source Sans 3', sans-serif" font-size="12" font-weight="500" text-anchor="middle" dominant-baseline="central">Authority</text>
+    <text x="382" y="317.07" fill="rgba(102, 102, 102, 0.85)" font-family="'Source Sans 3', sans-serif" font-size="10" text-anchor="middle" dominant-baseline="central">25%</text>
+    <text x="382" y="234.13" fill="rgba(102, 102, 102, 0.85)" font-family="'Source Sans 3', sans-serif" font-size="10" text-anchor="middle" dominant-baseline="central">50%</text>
+    <text x="382" y="151.2" fill="rgba(102, 102, 102, 0.85)" font-family="'Source Sans 3', sans-serif" font-size="10" text-anchor="middle" dominant-baseline="central">75%</text>
+    <text x="382" y="68.26" fill="rgba(102, 102, 102, 0.85)" font-family="'Source Sans 3', sans-serif" font-size="10" text-anchor="middle" dominant-baseline="central">100%</text>
+  </g>
+</svg>
