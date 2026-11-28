@@ -1,2 +1,5 @@
 # Ignore kitchen sink directory
 kitchen sink/
+
+# Ignore personal to-do notes
+todos/
